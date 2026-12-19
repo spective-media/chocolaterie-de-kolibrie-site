@@ -1,0 +1,51 @@
+/* Alleen wat de feedback van 2026-12-19 nodig heeft en niet al in styles.css zit. */
+.logo-footer{height:9.5rem;width:auto}
+.aspect-\[9\/14\]{aspect-ratio:9/14}
+.col-span-2{grid-column:span 2/span 2}
+.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.max-w-4xl{max-width:56rem}
+.object-top{object-position:top}
+.object-\[86\%_50\%\]{object-position:86% 50%}
+.p-4{padding:1rem}
+.space-y-5>:not([hidden])~:not([hidden]){margin-top:1.25rem}
+@media(min-width:1024px){.lg\:col-span-6{grid-column:span 6/span 6}}
+[data-tot][hidden]{display:none}
+
+/* Levendigheid: rustige, ambachtelijke beweging. Alleen transform, opacity en box-shadow. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  /* 1. Bonbon-stolpen */
+  #proeftafel article .cloche,#proeftafel article .tent,#proeftafel article .cloche-photo img{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s cubic-bezier(.2,.7,.2,1)}
+  #proeftafel article:hover .cloche{transform:translateY(-8px)}
+  #proeftafel article:hover .cloche-base{box-shadow:0 12px 14px -6px #2a171259}
+  #proeftafel article:hover .tent{transform:translateY(-3px);box-shadow:0 1px #2a171214,0 14px 18px -10px #2a171299}
+  #proeftafel article:hover .cloche-photo img{transform:scale(1.04)}
+  /* 2. Foto's in figuren en kaarten */
+  figure .overflow-hidden>img,#winkel .rounded-2xl .overflow-hidden>img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  figure .overflow-hidden:hover>img{transform:scale(1.04) rotate(.8deg)}
+  #winkel .rounded-2xl:hover .overflow-hidden>img{transform:scale(1.04) rotate(.8deg)}
+  /* 3. Knoppen */
+  a.rounded-full,button[type=submit].rounded-full{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s cubic-bezier(.2,.7,.2,1),background-color .15s,color .15s,border-color .15s}
+  a.rounded-full:hover,button[type=submit].rounded-full:hover{transform:translateY(-2px);box-shadow:0 8px 16px -8px #2a171273}
+  /* 4. Vertrekbord */
+  .board-row{transition:box-shadow .3s cubic-bezier(.2,.7,.2,1)}
+  .board-row:hover{box-shadow:inset 0 0 32px #ffb54724}
+  .board-row>span{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .board-row:hover>span{transform:translateX(6px)}
+  .board-row .dot-glow{transition:transform .3s cubic-bezier(.2,.7,.2,1);transform-origin:left center}
+  .board-row:hover .dot-glow{transform:scale(1.05)}
+  /* 5. Ticket */
+  .ticket-wrap{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .ticket-wrap:hover{transform:rotate(-1deg) translateY(-3px)}
+  /* 7. Reviewkaarten en dozenkaarten */
+  #reviews figure,#winkel .rounded-2xl.bg-linen{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1)}
+  #reviews figure:hover,#winkel .rounded-2xl.bg-linen:hover{transform:translateY(-6px);box-shadow:0 18px 28px -16px #2a171259}
+  /* 8. Logo */
+  header a[href="#top"] img{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  header a[href="#top"]:hover img{transform:translateY(-3px) rotate(-6deg)}
+}
+@media (prefers-reduced-motion:no-preference){
+  a.rounded-full:active,button[type=submit].rounded-full:active{transform:translateY(0) scale(.97);box-shadow:none}
+  /* 6. Scroll-reveal: verborgen starttoestand alleen als JS de klasse op <html> zet */
+  .js-reveal .rv:not(.rv-in){opacity:0;transform:translateY(16px)}
+  .js-reveal .rv{transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+}
